@@ -1,0 +1,6 @@
+{
+  "notes": "Owner-configured folders the assistant may open. Paths may use ~. The assistant never opens folders not listed here.",
+  "projects": {
+    "assistant": { "path": "~/Projects/local-assistant", "aliases": ["local assistant", "assistant project"] }
+  }
+}

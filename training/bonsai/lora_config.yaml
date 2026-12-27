@@ -1,0 +1,24 @@
+# MLX-LM LoRA on the packed 2-bit Bonsai base (frozen). Keys verified against mlx-lm 0.31.3 CONFIG_DEFAULTS.
+# Run from repo root: services/bonsai/.venv/bin/python -m mlx_lm lora -c training/bonsai/lora_config.yaml
+model: models/bonsai
+train: true
+data: training/bonsai/data
+adapter_path: var/training/adapters/bonsai-v1
+fine_tune_type: lora
+optimizer: adam
+num_layers: 8            # only the last 8 of 36 transformer blocks get adapters
+batch_size: 1
+iters: 150               # ~3 epochs over 51 train examples
+learning_rate: 1.0e-4
+steps_per_report: 10
+steps_per_eval: 50
+val_batches: -1
+save_every: 50
+max_seq_length: 512      # system prompt ~190 tokens + short exchange; nothing is truncated
+grad_checkpoint: true
+mask_prompt: true        # loss on the assistant reply only
+seed: 0
+lora_parameters:
+  rank: 8
+  scale: 20.0
+  dropout: 0.0

@@ -1,0 +1,12 @@
+{
+  "notes": "Owner-defined workflows composed of registered tools. Max 3 steps each.",
+  "workflows": {
+    "study_setup": {
+      "phrases": ["study setup", "study mode", "study routine"],
+      "steps": [
+        { "tool": "open_app", "args": { "app": "Notes" } },
+        { "tool": "set_volume", "args": { "percent": 20 } }
+      ]
+    }
+  }
+}

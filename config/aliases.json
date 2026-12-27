@@ -1,0 +1,16 @@
+{
+  "notes": "Owner-editable spoken aliases -> installed app names. Only add apps that are actually installed; unresolved aliases are ignored.",
+  "apps": {
+    "browser": "Safari",
+    "chrome": "Google Chrome",
+    "vs code": "Visual Studio Code",
+    "vscode": "Visual Studio Code",
+    "code": "Visual Studio Code",
+    "settings": "System Settings",
+    "calendar": "Calendar",
+    "mail": "Mail",
+    "music": "Music",
+    "terminal": "Terminal",
+    "finder": "Finder"
+  }
+}

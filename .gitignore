@@ -1,0 +1,27 @@
+# Model weights and caches (never commit)
+models/
+*.safetensors
+*.mlmodelc/
+*.npz
+adapters/
+# Environments / builds
+.venv/
+**/.venv/
+node_modules/
+.build/
+DerivedData/
+*.pyc
+__pycache__/
+# Local state and secrets
+var/
+.secrets/
+*.key
+.env
+*.sqlite
+*.sqlite-*
+# Misc
+.DS_Store
+local-assistant-build-kit.zip
+
+mac/build/
+.swiftpm/

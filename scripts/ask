@@ -1,0 +1,17 @@
+#!/bin/zsh
+# Send one typed turn to the running assistant and print what happens.
+# Usage: scripts/ask "open safari"     (add --json for raw events)
+ROOT=${0:A:h:h}
+[[ -z "$1" ]] && { echo 'usage: scripts/ask "open safari" [--json]'; exit 1; }
+body=$(python3 -c 'import json,sys;print(json.dumps({"text":sys.argv[1],"source":"owner_typed"}))' "$1")
+curl -sN -H "Authorization: Bearer $(<$ROOT/var/secrets/token)" -H 'Content-Type: application/json' \
+  -d "$body" http://127.0.0.1:8710/v1/turn | if [[ "$2" == --json ]]; then cat; else python3 -u -c '
+import json,sys
+for line in sys.stdin:
+    e=json.loads(line); t=e["type"]
+    if t=="decision": print(f"[laya/decision] {e[\"outcome\"]} ({e[\"reason\"]}) tool={e.get(\"tool\")} args={e.get(\"args\")} {e[\"decision_ms\"]}ms")
+    elif t=="action": print(f"[action] ok={e[\"ok\"]} verified={e[\"verified\"]} {e[\"action_ms\"]}ms")
+    elif t=="delta": print(e["text"], end="", flush=True)
+    elif t=="reply": print(("\n" if e.get("ttft_ms") is not None else "")+"[assistant] "+e["text"]+(f"  (ttft {e[\"ttft_ms\"]}ms, {e[\"gen_tps\"]} tok/s)" if e.get("ttft_ms") is not None else ""))
+    elif t=="done": print(f"[done] {e[\"total_ms\"]}ms")
+'; fi

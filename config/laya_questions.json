@@ -1,0 +1,37 @@
+{
+  "version": 2,
+  "notes": "Question set sent to Laya per event. controller/src/decision.ts maps answers to execute|handoff|clarify|wait|no_action|cancel. v1 also asked negated/incomplete/cancel noul questions; they were unreliable on the seed set (see PROGRESS.md) and those checks moved to deterministic code.",
+  "questions": {
+    "outcome": {
+      "type": "choice",
+      "instructions": "What should a Mac voice assistant do with the user's latest utterance?",
+      "criteria": {
+        "execute": "perform one supported computer action now",
+        "handoff": "chat, question, opinion, planning or an unsupported request",
+        "clarify": "a command whose target is missing or unclear",
+        "wait": "the utterance is cut off and unfinished",
+        "no_action": "the user says not to act, or is only quoting or discussing a command",
+        "cancel": "stop or cancel the current task"
+      }
+    },
+    "is_command": {
+      "type": "noul",
+      "instructions": "Is the user directly asking the assistant to perform an action on the computer now?"
+    },
+    "tool": {
+      "type": "choice",
+      "instructions": "Which assistant tool does the request need?",
+      "criteria": {
+        "open_app": "open, launch, show or switch to an application",
+        "open_url": "open a website or web address",
+        "set_volume": "change, mute or unmute the sound volume",
+        "create_note": "write down or save a note",
+        "read_note": "read back a saved note",
+        "open_project": "open a folder or project",
+        "run_workflow": "run a named routine or workflow",
+        "web_search": "search or look something up on the web",
+        "none": "no tool, just conversation"
+      }
+    }
+  }
+}

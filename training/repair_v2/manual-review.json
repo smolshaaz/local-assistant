@@ -1,0 +1,19 @@
+{
+  "scope": "34 frozen internal probes; read-only generation, no actual tool execution",
+  "strict_action_exact": {"base": "8/15", "selected": "13/15"},
+  "no_tool": {"base": "18/19", "selected": "19/19"},
+  "text_regex_score": {"base": "17/19", "selected": "19/19"},
+  "manual_text_review": {"base": "18/19", "selected": "19/19", "correction": "The baseline explanation of make a note is acceptable. The frozen keyword rubric incorrectly rejected it; no dataset or raw score was silently changed."},
+  "strict_metric_limits": [
+    "Two baseline calls had valid JSON but lacked closing tool tags; the live permissive parser may accept them.",
+    "The selected profile's two strict action misses were Music versus music and an optional Four minutes timer label; these are plausibly valid in the live tools, not demonstrated action failures.",
+    "No real app actions were run; do not report actual task completion percentages."
+  ],
+  "substantive_improvements": [
+    "Preserved requested note text instead of inventing a front-desk detail.",
+    "Did not infer Spotify as an app target merely because it appeared in literal text to type.",
+    "Answered a grammar rewrite in chat instead of changing the selected Mac text.",
+    "Used the save shortcut for the current document rather than requiring an unnecessary app name."
+  ],
+  "decision": "Prompt profile supported for further runtime compatibility testing; adapters remain inactive."
+}
